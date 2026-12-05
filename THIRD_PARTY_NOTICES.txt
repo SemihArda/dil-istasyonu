@@ -1,0 +1,30 @@
+Microsoft ONNX Runtime Web 1.31.1 — MIT License
+https://github.com/microsoft/onnxruntime
+
+Supertonic 3 sample code — MIT License
+https://github.com/supertone-oss-archive/supertonic
+
+Supertonic 3 model and voice styles — OpenRAIL-M License
+https://huggingface.co/Supertone/supertonic-3
+
+Full license texts and pinned-source provenance are in licenses/.
+The code repository is archived. No active-maintenance or security guarantee is implied.
+No installer or npm lifecycle script is part of this application.
+
+Source Sans 3 and Source Serif 4 — SIL Open Font License 1.1
+Copyright Adobe. Original unmodified WOFF2 font faces are embedded in HTML for offline use.
+https://github.com/adobe-fonts/source-sans
+https://github.com/adobe-fonts/source-serif
+Full licenses: licenses/source-sans-LICENSE.md and licenses/source-serif-LICENSE.md.
+Pinned revisions and SHA-256 hashes: licenses/FONT_PROVENANCE.json.
+
+Atkinson Hyperlegible Next — SIL Open Font License 1.1
+Original unmodified variable TTF embedded for offline use.
+License and pinned provenance: licenses/atkinson-next-OFL.txt,
+licenses/ATKINSON_PROVENANCE.json.
+
+Local build tools (not shipped to visitors): onnxruntime-node/common 1.31.1
+(MIT) and NAudio 2.2.1 Core/Wasapi (MIT), using Windows Media Foundation.
+Prepared recordings use the bundled Supertonic 3 model and voice styles.
+
+Local build-only alignment models (not shipped): Wav2Vec2 English (Meta/Xenova, base model Apache-2.0) and German (Oliver Guhr/Rafaelmstori, MIT). Pinned sources and hashes: licenses/ALIGNMENT_TOOL_PROVENANCE.json.

@@ -1,0 +1,92 @@
+{
+  "purpose": "Local build-only CTC forced alignment. Models not distributed in website.",
+  "runtime": "Existing onnxruntime-node 1.31.1, CPU 2 threads, below normal priority, telemetry disabled before launch.",
+  "models": [
+    {
+      "repo": "Xenova/wav2vec2-base-960h",
+      "revision": "a19f851b3d42865797e410752b4c570c871e4825",
+      "files": [
+        {
+          "file": "model.onnx",
+          "url": "https://huggingface.co/Xenova/wav2vec2-base-960h/resolve/a19f851b3d42865797e410752b4c570c871e4825/onnx/model_quantized.onnx",
+          "sha256": "cd5040c147381580ed73258143dd8e0c28e800a09e74ee42ee2b3e8cb4d760a3",
+          "bytes": 95286046
+        },
+        {
+          "file": "vocab.json",
+          "url": "https://huggingface.co/Xenova/wav2vec2-base-960h/resolve/a19f851b3d42865797e410752b4c570c871e4825/vocab.json",
+          "sha256": "4178db26b3c7570f6a47f14ac6a1c7b32950b8c2800fb097287e53776934f1c5",
+          "bytes": 358
+        },
+        {
+          "file": "config.json",
+          "url": "https://huggingface.co/Xenova/wav2vec2-base-960h/resolve/a19f851b3d42865797e410752b4c570c871e4825/config.json",
+          "sha256": "ceff8f92e6670ad3633779bd43b3559628c1a64b0868ef6046b23d62b85c69d5",
+          "bytes": 2094
+        },
+        {
+          "file": "preprocessor_config.json",
+          "url": "https://huggingface.co/Xenova/wav2vec2-base-960h/resolve/a19f851b3d42865797e410752b4c570c871e4825/preprocessor_config.json",
+          "sha256": "8cdfd65ff4115423185a1512bdae100e2e0cd744f5b322417429944aaafd0827",
+          "bytes": 215
+        },
+        {
+          "file": "README.md",
+          "url": "https://huggingface.co/Xenova/wav2vec2-base-960h/resolve/a19f851b3d42865797e410752b4c570c871e4825/README.md",
+          "sha256": "6c235e53bdc82374bd10f9dbff5aad652c0e1c11eaaf9427d85a7c3adcd56fb8",
+          "bytes": 1372
+        }
+      ]
+    },
+    {
+      "repo": "Rafaelmstori/wav2vec2-base-german-cv9-onnx",
+      "revision": "23ac47b38595eaeb208415b66c0788bbaaa529c9",
+      "files": [
+        {
+          "file": "model.onnx",
+          "url": "https://huggingface.co/Rafaelmstori/wav2vec2-base-german-cv9-onnx/resolve/23ac47b38595eaeb208415b66c0788bbaaa529c9/model_quantized.onnx",
+          "sha256": "5bbb3ada9233b171c5fcc40b93a0a4aaf6d7a0cecdaa9c1c80be856371d91951",
+          "bytes": 121921553
+        },
+        {
+          "file": "vocab.json",
+          "url": "https://huggingface.co/Rafaelmstori/wav2vec2-base-german-cv9-onnx/resolve/23ac47b38595eaeb208415b66c0788bbaaa529c9/vocab.json",
+          "sha256": "79f3d2e3920f811e684bfac2a726e8553cb020fa0c445e370180daaa8c8f75d6",
+          "bytes": 368
+        },
+        {
+          "file": "config.json",
+          "url": "https://huggingface.co/Rafaelmstori/wav2vec2-base-german-cv9-onnx/resolve/23ac47b38595eaeb208415b66c0788bbaaa529c9/config.json",
+          "sha256": "1431fa0a9db83e523d550b79eac2eb9d6c446230792d0f6540aa7b8a5846515f",
+          "bytes": 2424
+        },
+        {
+          "file": "preprocessor_config.json",
+          "url": "https://huggingface.co/Rafaelmstori/wav2vec2-base-german-cv9-onnx/resolve/23ac47b38595eaeb208415b66c0788bbaaa529c9/preprocessor_config.json",
+          "sha256": "0fe637f769a755763e83127effe7034a1bfb51620361893f265f3f86fd930839",
+          "bytes": 263
+        },
+        {
+          "file": "README.md",
+          "url": "https://huggingface.co/Rafaelmstori/wav2vec2-base-german-cv9-onnx/resolve/23ac47b38595eaeb208415b66c0788bbaaa529c9/README.md",
+          "sha256": "05e995c222fd866afcd23edefe017ea4a33565b81eedb8fecb026b893bc2f919",
+          "bytes": 806
+        }
+      ]
+    }
+  ],
+  "baseModels": [
+    {
+      "repo": "facebook/wav2vec2-base-960h",
+      "revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/facebook/wav2vec2-base-960h"
+    },
+    {
+      "repo": "oliverguhr/wav2vec2-base-german-cv9",
+      "revision": "e3c2cb317c771e7fbbdfbf20be6017b8e65b232d",
+      "license": "MIT",
+      "url": "https://huggingface.co/oliverguhr/wav2vec2-base-german-cv9"
+    }
+  ]
+}

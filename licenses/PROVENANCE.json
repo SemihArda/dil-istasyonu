@@ -1,0 +1,387 @@
+{
+  "prepared": "2026-10-28",
+  "runtime": {
+    "name": "Microsoft ONNX Runtime Web",
+    "version": "1.31.1",
+    "registry": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.1.tgz",
+    "integrity": "sha512-5GeH+bWQ+HxM10z7erGlsWqryrwMbSvm/1tkIsKTT48g0fI19VXVVC435t4t7VsPdSQeS7NmuZPXrQ73k82URw==",
+    "sourceRevision": null,
+    "sha512Verified": true
+  },
+  "model": {
+    "repository": "Supertone/supertonic-3",
+    "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+    "source": "https://huggingface.co/Supertone/supertonic-3",
+    "LfsSha256Verified": true
+  },
+  "code": {
+    "repository": "https://github.com/supertone-oss-archive/supertonic",
+    "revision": "1e9799e964ea4c0dad7cde993b65c3c813a7b373",
+    "archived": true,
+    "upstreamHelperSha256": "a8200d50e2eabeb18c777b218ecb5214fd33fb623477e8b8378b4696179d125a",
+    "adaptations": [
+      "Local assets instead of HTTP model fetching",
+      "Typed message interface for EN/DE/TR",
+      "Yield between denoising steps for responsive cancellation",
+      "Per-request WAV assembly before continuous playback",
+      "PCM peak gain and short edge fades",
+      "Limits on text length and predicted duration",
+      "Single classic worker bootstrap without nested module imports",
+      "Automatic resumable first-visit offline asset cache",
+      "Offline startup reuses installed worker without requiring network registration",
+      "Visible stage-specific initialization errors",
+      "Idle-time background engine warmup, shared with manual playback; no autoplay"
+    ]
+  },
+  "advisoryQueries": [
+    {
+      "package": "onnxruntime-web",
+      "version": "1.31.1",
+      "findings": {}
+    }
+  ],
+  "assets": {
+    "version": "supertonic3-fp32-ort1.31.1",
+    "assets": {
+      "wasm": {
+        "bytes": 14848852,
+        "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+        "parts": [
+          {
+            "id": "wasm-0-af9fd2a6f9f0",
+            "url": "./neural/wasm-0-af9fd2a6f9f0.js",
+            "bytes": 12582912,
+            "sha256": "af9fd2a6f9f0b2fc2a2ede2a61f572e0c7c172d880cbb6f4f1599ec1fa945e97",
+            "integrity": "sha384-KK+dy2t0I/ScBcKYvGHnTyvQI0QK7LlLr+FkBMRKV9NdOcvsjzn4lI0RORbtTKwv"
+          },
+          {
+            "id": "wasm-1-079abd591c77",
+            "url": "./neural/wasm-1-079abd591c77.js",
+            "bytes": 2265940,
+            "sha256": "079abd591c77c0f86a4d2e1b7c3dd32e8cc68c7e4b6b88a98663fc50e30c026e",
+            "integrity": "sha384-S+AYJIg8rks+gmJ3tbFHt0Yz3dOanX7a+UvFBnCo9vXx0mu18ip1e/r5ypAAEXDr"
+          }
+        ]
+      },
+      "duration_predictor": {
+        "bytes": 3700147,
+        "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+        "parts": [
+          {
+            "id": "duration_predictor-0-c3eb91414d5f",
+            "url": "./neural/duration_predictor-0-c3eb91414d5f.js",
+            "bytes": 3700147,
+            "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+            "integrity": "sha384-oKo21DZE/WqWka2I+OBtMFmPQsHu3L40P44ZUAKHgQXic1a6U1OHw9GK53xPDBPE"
+          }
+        ]
+      },
+      "text_encoder": {
+        "bytes": 36416150,
+        "sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+        "parts": [
+          {
+            "id": "text_encoder-0-c2c0e6d3713b",
+            "url": "./neural/text_encoder-0-c2c0e6d3713b.js",
+            "bytes": 12582912,
+            "sha256": "c2c0e6d3713b48c5c6bc6339aac1e12354ec8ed103b536c739d552725c048f9d",
+            "integrity": "sha384-U16jm44zmUWxXb/VMN6YqDWJPAvj7EbPHVOv0v9a+0vw1+tXrLbfEZfdGAwmV4HW"
+          },
+          {
+            "id": "text_encoder-1-a01a0df63dfc",
+            "url": "./neural/text_encoder-1-a01a0df63dfc.js",
+            "bytes": 12582912,
+            "sha256": "a01a0df63dfcfdaf45e3ead1a80dd57fa4db0ee03d7e88333841717959a90c69",
+            "integrity": "sha384-JANGm4UThcbSTYvD6xa3nHiyBqBNqiQ2KJDg2rK0Fr7OLOKan0yiv+9dMem+PYUk"
+          },
+          {
+            "id": "text_encoder-2-78db3c6456c6",
+            "url": "./neural/text_encoder-2-78db3c6456c6.js",
+            "bytes": 11250326,
+            "sha256": "78db3c6456c67df166dcdffe12f2920a636d00d0aa8e9220d5228dc8fff724e3",
+            "integrity": "sha384-F3hDbYE1Zh530hKCqm7VN1yNaeVIGK/GOxnwg45YLV0ArRvnmWsQO7EdldaR/fiI"
+          }
+        ]
+      },
+      "vector_estimator": {
+        "bytes": 256534781,
+        "sha256": "883ac868ea0275ef0e991524dc64f16b3c0376efd7c320af6b53f5b780d7c61c",
+        "parts": [
+          {
+            "id": "vector_estimator-0-82855ae19b79",
+            "url": "./neural/vector_estimator-0-82855ae19b79.js",
+            "bytes": 12582912,
+            "sha256": "82855ae19b7944ed3c6f6af01b63721519632cf9dd1cb2180466e7266ec9543b",
+            "integrity": "sha384-MysE1A9DvtvICK7xouHkaExtor/oITnPeAUHHv4GxNAOV2hgpkStVWWuhKwMrOPx"
+          },
+          {
+            "id": "vector_estimator-1-e107ef3a33fa",
+            "url": "./neural/vector_estimator-1-e107ef3a33fa.js",
+            "bytes": 12582912,
+            "sha256": "e107ef3a33faf978d67dd4b7c392b36862fc39da1566e9e910bd30224b6a53a2",
+            "integrity": "sha384-SxARkMzPgY06mumMTImUtu1sbaIj/B1S/Z6PVsEPCy9bPqlkVfAkTfpGLh5lFyNO"
+          },
+          {
+            "id": "vector_estimator-2-52136d1ccbc2",
+            "url": "./neural/vector_estimator-2-52136d1ccbc2.js",
+            "bytes": 12582912,
+            "sha256": "52136d1ccbc27d19d46cf4d2c19eb7b47b51b4c9a9d1e332359186a54bc27efb",
+            "integrity": "sha384-TfJkjtVJzsGIfL5WSa5lsW+HI0jdMA13Xjz2wdagA0jzk4q4s3WIrA8jx4hMpGjk"
+          },
+          {
+            "id": "vector_estimator-3-03d6dddbca34",
+            "url": "./neural/vector_estimator-3-03d6dddbca34.js",
+            "bytes": 12582912,
+            "sha256": "03d6dddbca34d3b1651d8774e74340cf51c3499642f1f5848b03c27d69821c6a",
+            "integrity": "sha384-MKMMTziwpp/xHLnXEpG+sa6uth9XiAQhy1QviI7SYY5AJfNcwSyBC5hqrRaJLXlu"
+          },
+          {
+            "id": "vector_estimator-4-ea394d858caf",
+            "url": "./neural/vector_estimator-4-ea394d858caf.js",
+            "bytes": 12582912,
+            "sha256": "ea394d858cafceb97056fe3eda796777813039a1f1e398b25c6f002483c4b409",
+            "integrity": "sha384-9pxwqHzeRa4O6RjtsqU2zM8grB6nopUWJ7jhhFHX4CdhQE4CeDWNdM4Z4esZpAR5"
+          },
+          {
+            "id": "vector_estimator-5-e7cfce696d8d",
+            "url": "./neural/vector_estimator-5-e7cfce696d8d.js",
+            "bytes": 12582912,
+            "sha256": "e7cfce696d8dd5b4cc7a2a508e5d7fec4cb6e8b28f9db6f0cc777f0743e8e611",
+            "integrity": "sha384-3cMOVYglvJ93ui/z8Qy44IiPKWy6//uEFCa0qeVrXVLZfJa3kJVvz6aAGixgjopQ"
+          },
+          {
+            "id": "vector_estimator-6-f97fc0c6c405",
+            "url": "./neural/vector_estimator-6-f97fc0c6c405.js",
+            "bytes": 12582912,
+            "sha256": "f97fc0c6c4056c31b549baef8e59d2d3f8337d0dc48ef2587fa6454a4ba480a0",
+            "integrity": "sha384-PAT8kRE36+uWFvUb7BZ+dp+siwdb8NwQTdfpeJJ7i02qVAGbRp1xT7d0vbI088vq"
+          },
+          {
+            "id": "vector_estimator-7-64185a0e937d",
+            "url": "./neural/vector_estimator-7-64185a0e937d.js",
+            "bytes": 12582912,
+            "sha256": "64185a0e937d15186d31358aa3c859dea05e63d2379f585486455cf09491c4fb",
+            "integrity": "sha384-ufs59BKX6ckdf8i18//M1Bv02s6jlZXOzA3RQwx9CXxW+cdFRcCTO8rzZWPqas/O"
+          },
+          {
+            "id": "vector_estimator-8-a3fdfb8ca348",
+            "url": "./neural/vector_estimator-8-a3fdfb8ca348.js",
+            "bytes": 12582912,
+            "sha256": "a3fdfb8ca3484c8b416faee1c32f268c83bb7153e909529d465ce5aa2e09c09b",
+            "integrity": "sha384-aibta2pdIQQsBNuRZMCLV2n+nixrQgJRE3vIrnA4fiOohycD6848KMVx977bx4vS"
+          },
+          {
+            "id": "vector_estimator-9-e6e36bd6d21a",
+            "url": "./neural/vector_estimator-9-e6e36bd6d21a.js",
+            "bytes": 12582912,
+            "sha256": "e6e36bd6d21a849c64ef7094f8e8f53cc0f590fe1e30889346e4e3f44290841e",
+            "integrity": "sha384-JJe9LOYzJ5qXREkwwQrDRgt/PVNfFtzE6t8Fl/ZMHV1JCljGrkJcoqlTOyaAu4zr"
+          },
+          {
+            "id": "vector_estimator-10-5e827bdd698e",
+            "url": "./neural/vector_estimator-10-5e827bdd698e.js",
+            "bytes": 12582912,
+            "sha256": "5e827bdd698ea9567375472b19ac544416d520263470ab364777ecbf55547593",
+            "integrity": "sha384-aCVqw3EvNl+r3fips1hFW/EPO4uxpmov2h5qwRMCkDqqWG4LSHOEis7EekiW7dFK"
+          },
+          {
+            "id": "vector_estimator-11-065bb346b907",
+            "url": "./neural/vector_estimator-11-065bb346b907.js",
+            "bytes": 12582912,
+            "sha256": "065bb346b90705eb7b20b82d8a73a5002c9244a424361d3c6ee82a2a155d51a6",
+            "integrity": "sha384-I8sWx7e6021UhlQi7JvF/mJ63aNl721n/Z8RE9nvSSxpJVjX9G7LXXRjP2/qWGEn"
+          },
+          {
+            "id": "vector_estimator-12-24162b06dc90",
+            "url": "./neural/vector_estimator-12-24162b06dc90.js",
+            "bytes": 12582912,
+            "sha256": "24162b06dc90122bfdcb73b2c7a867a8cec6202e0caf075687d717c55f021d19",
+            "integrity": "sha384-DrI//bplu8WVQhTmONhJBIrv4JrD1vVY9QO0AQaV0uPOSQW4o++5PXHM3Z0v7wh9"
+          },
+          {
+            "id": "vector_estimator-13-4e56a81f3fb7",
+            "url": "./neural/vector_estimator-13-4e56a81f3fb7.js",
+            "bytes": 12582912,
+            "sha256": "4e56a81f3fb72ecbd9fa09bf354f0ff8d6122ef08589b9b4ec9fd4535fd1d6b8",
+            "integrity": "sha384-qtmFI2MUw5twTclpZgZ7OuAttMe5nC1WOmfwttdsgK2ZqewQL4PISsV62jmwYNB2"
+          },
+          {
+            "id": "vector_estimator-14-99908cd7c8ef",
+            "url": "./neural/vector_estimator-14-99908cd7c8ef.js",
+            "bytes": 12582912,
+            "sha256": "99908cd7c8ef58d2563fc31b64a78e6fd950d354fe097a206feeace2d6deeb16",
+            "integrity": "sha384-tQeC0cx86kK3lqaNcJFJ0pxgKXURzzT5k/Z/PxiwNWozhruNCLmjHfIEjWCVN2Yu"
+          },
+          {
+            "id": "vector_estimator-15-e164667b1904",
+            "url": "./neural/vector_estimator-15-e164667b1904.js",
+            "bytes": 12582912,
+            "sha256": "e164667b190465855d1c302c31622cec230808330ec7f0b9ff4f3afb8057a8c6",
+            "integrity": "sha384-3B2y7N5jzaI43vMjxjiLuPKsvptHCXwvAoKXD+IFGme0VEFAwDLlrom5rNZnDdLU"
+          },
+          {
+            "id": "vector_estimator-16-b6031a869a87",
+            "url": "./neural/vector_estimator-16-b6031a869a87.js",
+            "bytes": 12582912,
+            "sha256": "b6031a869a870f853f658961388a270dc6b6ba349852f8a19726036a33cd01cb",
+            "integrity": "sha384-fWe6jqWzYdlTC9abqSq1aDaeIpglm+u/91aZ0HvEyrxnkzIR2SVvOxXNJrNnTV82"
+          },
+          {
+            "id": "vector_estimator-17-6ec1e3762832",
+            "url": "./neural/vector_estimator-17-6ec1e3762832.js",
+            "bytes": 12582912,
+            "sha256": "6ec1e3762832a296a2e3b5fbdb22150a8af692ad7bec17776817e979ff204098",
+            "integrity": "sha384-1h+XE7bzq1Kqq+DSL9ilVZnzGtkvL4iLGW7L4IGNnVl++EQaBOXTHnpNiRcewngP"
+          },
+          {
+            "id": "vector_estimator-18-f6f9da7e78b8",
+            "url": "./neural/vector_estimator-18-f6f9da7e78b8.js",
+            "bytes": 12582912,
+            "sha256": "f6f9da7e78b89be008313afb294cfbfec8c19424a46fc2a995d97d3d936bc74c",
+            "integrity": "sha384-zo68Sw6ghblgoaRM5L+qe0l1FozZS4IJTnqq0QjUILs6x0Ltwivsj67E7hVMjYwh"
+          },
+          {
+            "id": "vector_estimator-19-20574d06ef74",
+            "url": "./neural/vector_estimator-19-20574d06ef74.js",
+            "bytes": 12582912,
+            "sha256": "20574d06ef74bfbd032bde9e291d47cef0b2c57dbe6886f71e969915b03805f1",
+            "integrity": "sha384-xKGWiqcHtWhnZHSmS/iwUgqgMR/4JV1XL1iWie5LxbwASh61mtDI2boYP5hMb5X1"
+          },
+          {
+            "id": "vector_estimator-20-c7e49b9f22aa",
+            "url": "./neural/vector_estimator-20-c7e49b9f22aa.js",
+            "bytes": 4876541,
+            "sha256": "c7e49b9f22aaf4ac09d41718af6281522ed2fac4c004880584a6b6bedcdd8fe3",
+            "integrity": "sha384-YLbKhxalXCGjHKi/0Y0VCdKSbGKsPf0WL137agpy1cJlFqgfBbLklTBwvyVxUC2V"
+          }
+        ]
+      },
+      "vocoder": {
+        "bytes": 101424195,
+        "sha256": "085de76dd8e8d5836d6ca66826601f615939218f90e519f70ee8a36ed2a4c4ba",
+        "parts": [
+          {
+            "id": "vocoder-0-2c3927cc879b",
+            "url": "./neural/vocoder-0-2c3927cc879b.js",
+            "bytes": 12582912,
+            "sha256": "2c3927cc879b0836e79dc1117b20b8945f6c42d606cfbaa5185a3c79ecc0567d",
+            "integrity": "sha384-mCgAw2bJrV3Dd+txgGwiGICWoxyZZ1PRsvTEk4E8lUF92YcvHGr7PlqCGBHq62l9"
+          },
+          {
+            "id": "vocoder-1-4f0ebc3672e4",
+            "url": "./neural/vocoder-1-4f0ebc3672e4.js",
+            "bytes": 12582912,
+            "sha256": "4f0ebc3672e425d213d9359ba4d42f2f37405d747820758430733361c8e7d030",
+            "integrity": "sha384-4fDv0+xZNxfIzLla9KrwWzqZsU45UuAY6+V08Es15ax6cyzw9P8uB4VV3Zyd9b6o"
+          },
+          {
+            "id": "vocoder-2-1106bc7096fe",
+            "url": "./neural/vocoder-2-1106bc7096fe.js",
+            "bytes": 12582912,
+            "sha256": "1106bc7096fed663dd85dde9dca4f5ee8c0b2fea64a81aea93fea59330bf6976",
+            "integrity": "sha384-15poovZUEunsWUCCkXd5VlgT4pzvTFM8T1aaWvGUmiOQwk3srzWbhmkk1XGwa3Re"
+          },
+          {
+            "id": "vocoder-3-a5ac028014b3",
+            "url": "./neural/vocoder-3-a5ac028014b3.js",
+            "bytes": 12582912,
+            "sha256": "a5ac028014b3b433af4d8574281686847310e8d180e6f902389995e075f54f86",
+            "integrity": "sha384-+EUcw4cRkKVt9AlHaAnSwCzvNZakmtEzq/KdpOnVu1+/bZkGpgyl4nUv7cCgnDeF"
+          },
+          {
+            "id": "vocoder-4-2e529ec3b234",
+            "url": "./neural/vocoder-4-2e529ec3b234.js",
+            "bytes": 12582912,
+            "sha256": "2e529ec3b234adfb24ae87545d126f5e7c2f5071b4057ca1fabd648650feab85",
+            "integrity": "sha384-2UZHlozLZzSdeJko9tLbOwZKCS7c6nK0VFoZNSgE32jHV8o4H7Klv6v16yw++g60"
+          },
+          {
+            "id": "vocoder-5-e18347aaf21a",
+            "url": "./neural/vocoder-5-e18347aaf21a.js",
+            "bytes": 12582912,
+            "sha256": "e18347aaf21a3493a35f112a4260f794c49f1678c07f3bb4d51f851bad6740f5",
+            "integrity": "sha384-+9e2oIYxk/yRA6H25bUi1Aa3hsBc3aXUaKqL+0pEGaNC4vPZgrwO6WMt9etdKupz"
+          },
+          {
+            "id": "vocoder-6-7b3f26e33e00",
+            "url": "./neural/vocoder-6-7b3f26e33e00.js",
+            "bytes": 12582912,
+            "sha256": "7b3f26e33e00552c2cc4a5e4387ec6145582467e5b451ab4483512bc76e1c98a",
+            "integrity": "sha384-7JnfNrYO9GRKWhz9lyHvSigW88yi56nzQUYHPumOjpYfOJRwO7SPRiwcBeg0O+UH"
+          },
+          {
+            "id": "vocoder-7-761232822096",
+            "url": "./neural/vocoder-7-761232822096.js",
+            "bytes": 12582912,
+            "sha256": "761232822096cfbc66fe706bc1cfe76e6003577560229a71fe4b2afd16d1dc05",
+            "integrity": "sha384-1i5AQHQFeUzLP/wy8Eq7jJwSsA7hRswCuu9rFZUBp6d8LOu1HkSWzh104JjfYwtl"
+          },
+          {
+            "id": "vocoder-8-81e3b9f9c2ce",
+            "url": "./neural/vocoder-8-81e3b9f9c2ce.js",
+            "bytes": 760899,
+            "sha256": "81e3b9f9c2ce90e93743b4bafc4f818a970bbb940b09b3e0a81889e063dfe054",
+            "integrity": "sha384-E1WVrcVvJXtSqsSSt6C3Q/ILVW9FfgOV7q0joP4cukZlUETxb+6jbIocmktoOvsj"
+          }
+        ]
+      }
+    },
+    "totalBytes": 412924125
+  },
+  "checks": {
+    "engine": "Supertonic 3",
+    "runtime": "ONNX Runtime Web 1.31.1 WASM, one thread",
+    "qualitySteps": 12,
+    "tests": [
+      "real worker initialization",
+      "three language PCM WAV",
+      "same playback worker code",
+      "external worker network disabled",
+      "cancellation during inference",
+      "invalid language rejected"
+    ],
+    "outputs": [
+      {
+        "lang": "EN",
+        "sampleRate": 44100,
+        "seconds": 2.907528344671202,
+        "generationSeconds": 6.025767299999999,
+        "peak": 18310,
+        "nonzero": 84078
+      },
+      {
+        "lang": "DE",
+        "sampleRate": 44100,
+        "seconds": 2.57702947845805,
+        "generationSeconds": 5.573100500000001,
+        "peak": 26048,
+        "nonzero": 70490
+      },
+      {
+        "lang": "TR",
+        "sampleRate": 44100,
+        "seconds": 2.504489795918367,
+        "generationSeconds": 5.785837600000001,
+        "peak": 14575,
+        "nonzero": 70374
+      }
+    ],
+    "limitation": "No live browser or audio hardware verification"
+  },
+  "limitations": [
+    "No guarantee against unknown vulnerabilities",
+    "No independent binary security audit",
+    "No live browser or sound hardware test",
+    "Subjective naturalness must be judged by listening"
+  ],
+  "classicWorkerCheck": {
+    "environment": "Node SourceTextModule computation context, not a live browser",
+    "processAbsent": true,
+    "SharedArrayBufferAbsent": true,
+    "crossOriginIsolated": false,
+    "jsDynamicEvaluationDisabled": true,
+    "externalFetchBlocked": true,
+    "realModelsAndWasm": true,
+    "speechBytes": 128786
+  }
+}

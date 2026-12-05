@@ -1,0 +1,47 @@
+Dil İstasyonu — hazır doğal sesler
+
+AÇILIŞ
+ZIP'i tamamen çıkar ve index.html dosyasını aç.
+HTML, studio ve neural klasörlerini birlikte tut.
+Ayarlar → Ses bölümünde varsayılan kaynak hazır doğal kayıtlardır.
+
+HIZ VE ÇEVRİMDIŞI KULLANIM
+4.736 hazır kayıt paketle birlikte gelir. İngilizce ve Almanca kelimeler,
+örnek cümleler ve sabit okuma bölümleri için model çalıştırmadan MP3 çalınır.
+Türkçe ses örnekleri de vardır. Kayıtlarda olmayan özel metinler için
+İngilizce, Almanca ve Türkçe cihazda ses üretimi desteklenir; bu daha yavaştır.
+Hazır kayıt modunda açılışta ağır ses modeli başlatılmaz.
+Görünen kartın kelimesi, örnek cümlesi ve sonraki birkaç kelime önceden yüklenir.
+Arka plan hazırlığı kendiliğinden ses çalmaz.
+
+Yerel paket internet gerektirmez. Yayımlanan HTTPS sitede ilk ziyarette
+hazır kayıtlar ve özel metin motoru arka planda tarayıcıya kaydedilir.
+Ziyaretçi program kurmaz, ayrıca ZIP indirmez. İlk kayıt büyük olduğundan
+bağlantı ve disk alanı gerekir. Ayarlar → Ses bölümünde Çevrimdışı hazır
+mesajını bekle. Bağlantı kesilirse eksikler sonraki bağlantıda tamamlanır.
+Tarayıcı verileri silinirse veya önbellek kaldırılırsa yeniden indirme gerekir.
+
+SES KALİTESİ
+Kayıtlar Supertonic 3 FP32 modeliyle 12 adımda üretildi; 44.100 Hz mono,
+128 kbps MP3 olarak saklanır. Hazır kayıtta sabit sesler: EN F1, DE M1, TR F1.
+Özel metinler kaynağında dört profil seçilebilir. Ses üretimi cihazda yapılır.
+Konuşma hızı ayarı hazır kayıtları yeniden üretmez. Durdurma ve duraklatma vardır.
+Uzun özel metinler bölümlere ayrılır; ilk bölüm hazır olunca çalmaya başlar.
+
+GÖRÜNÜM VE VERİLER
+Adaçayı açık tema, gece ve OLED temaları bulunur. Fontlar dosyaya gömülüdür;
+Adobe aboneliği veya font CDN bağlantısı gerekmez. İlerleme tarayıcıda tutulur.
+Başka adrese veya tarayıcıya geçmeden Ayarlar → Yedekler'den yedek al.
+
+GÜVENLİK VE TEST SINIRI
+Lisanslar ve kaynaklar GUVENLIK_VE_KAYNAKLAR.md ve licenses/ içindedir.
+Ücretli ses API'si kullanılmaz. Kesin güvenlik garantisi verilmez.
+Gerçek motor, MP3 çözümleme, dosya bütünlüğü ve önbellek akışları test edildi.
+Canlı tarayıcı görünümü ve hoparlörden duyulan ses bu oturumda doğrulanmadı.
+
+Ses kayıtları ve model klasörleri toplam 834 MB. İlk web kaydı bu nedenle büyük olabilir.
+
+KELİME TAKİBİ
+Hazır İngilizce/Almanca cümle ve çok kelimeli kayıtlarda ses üzerinden
+çıkarılan kelime zamanları kullanılır. Hız ayarı takibi bozmaz. Zaman verisi
+bulunmayan özel metinlerde yanıltıcı tahmini vurgu gösterilmez.

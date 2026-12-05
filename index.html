@@ -3,7 +3,7 @@
 <html data-theme="light" lang="tr">
 <head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob: 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src 'self' data: blob: file:; font-src data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob: 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src 'self' data: blob: file:; font-src data:; connect-src 'self' https://tuyjwzffmntwgfyawvfh.supabase.co https://en.wiktionary.org; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"/>
 <meta name="description" content="İngilizce ve Almanca için çevrimdışı kelime, dinleme ve sınav çalışma alanı."/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 
@@ -12975,7 +12975,7 @@ window.DIL_STATION_DIAGNOSTICS = {
   for(const mode of sections){
     const section=$('view-'+mode);if(!section)continue;
     const holder=document.createElement('div');holder.className='v75-report';holder.dataset.reportMode=mode;
-    holder.innerHTML='<button type="button" class="opt-pill" aria-expanded="false" data-v75-open>⚑ Sorun bildir</button><div hidden data-v75-details><p class="v75-notice">Bu soruda gördüğün hatayı kısaca yaz. Kayıt yalnızca bu cihazda tutulur.</p><textarea maxlength="500" aria-label="Sorunlu soru açıklaması" placeholder="Örn. Birden fazla doğru seçenek var."></textarea><div class="v75-utility"><button type="button" class="tool-action" data-v75-save>Raporu kaydet</button><button type="button" class="opt-pill" data-v75-cancel>Vazgeç</button></div></div>';
+    holder.innerHTML='<button type="button" class="opt-pill" aria-expanded="false" data-v75-open>⚑ Sorun bildir</button><div hidden data-v75-details><p class="v75-notice">Bu soruda gördüğün hatayı kısaca yaz. Rapor kaydedilir ve anonim olarak geliştiriciye gönderilir.</p><textarea maxlength="500" aria-label="Sorunlu soru açıklaması" placeholder="Örn. Birden fazla doğru seçenek var."></textarea><div class="v75-utility"><button type="button" class="tool-action" data-v75-save>Raporu kaydet</button><button type="button" class="opt-pill" data-v75-cancel>Vazgeç</button></div></div>';
     section.appendChild(holder);
   }
   document.addEventListener('click',e=>{
@@ -14649,6 +14649,194 @@ renderFlashcardDOM=function(...args){const result=stationIconOldRender.apply(thi
 window.addEventListener('station-ui-language',stationDecorateKnownControls);stationDecorateKnownControls();
 
 window.DIL_STATION_V107={version:'107',offline:true,repair:'scope-and-navigation'};
+/* ---- Supabase: anonymous community words, cloud backup, content reports ---- */
+const STATION_CLOUD_URL='https://tuyjwzffmntwgfyawvfh.supabase.co';
+const STATION_CLOUD_KEY='sb_publishable_d5sIc1CAxV6BgeiSdJaOrA_z_Fkvhmm'; // public by design
+const STATION_CLOUD_SESSION='station_cloud_session', STATION_CLOUD_SHARE='station_cloud_share';
+const stationCloudRead=key=>{try{return localStorage.getItem(key);}catch(_){return null;}};
+const stationCloudWrite=(key,value)=>{try{localStorage.setItem(key,value);}catch(_){}};
+let stationCloudSession=null,stationCloudPending=null;
+try{stationCloudSession=JSON.parse(stationCloudRead(STATION_CLOUD_SESSION));}catch(_){}
+
+async function stationCloudFetch(path,body,token){
+ const headers={apikey:STATION_CLOUD_KEY,'Content-Type':'application/json'};
+ if(token)headers.Authorization='Bearer '+token;
+ const response=await fetch(STATION_CLOUD_URL+path,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
+ const text=await response.text();
+ if(!response.ok){const error=new Error('cloud-'+response.status);error.status=response.status;throw error;}
+ return text?JSON.parse(text):null;
+}
+function stationCloudToken(){
+ if(stationCloudSession?.expires_at*1000>Date.now()+60000)return Promise.resolve(stationCloudSession.access_token);
+ // One shared request, so parallel calls never create several anonymous users.
+ return stationCloudPending||=(async()=>{
+  let next=null;
+  if(stationCloudSession?.refresh_token){
+   try{next=await stationCloudFetch('/auth/v1/token?grant_type=refresh_token',{refresh_token:stationCloudSession.refresh_token});}
+   catch(error){if(![400,401,403].includes(error.status))throw error;}
+  }
+  next||=await stationCloudFetch('/auth/v1/signup',{});
+  stationCloudSession={access_token:next.access_token,refresh_token:next.refresh_token,expires_at:next.expires_at||Math.floor(Date.now()/1000)+next.expires_in};
+  stationCloudWrite(STATION_CLOUD_SESSION,JSON.stringify(stationCloudSession));
+  return stationCloudSession.access_token;
+ })().finally(()=>{stationCloudPending=null;});
+}
+const stationCloudRpc=async(name,args)=>stationCloudFetch('/rest/v1/rpc/'+name,args,await stationCloudToken());
+const stationCloudNode=(tag,text,className)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(className)node.className=className;return node;};
+const stationCloudButton=(text,action)=>{const button=stationCloudNode('button',text,'tool-action');button.type='button';button.addEventListener('click',action);return button;};
+
+/* 1. Wrong answers. Only words from the built-in list are sent, never user-added words. */
+const stationCloudSent=new Map();
+const stationCloudOldSchedule=v23ScheduleWord;
+v23ScheduleWord=function(word,grade,source){
+ const result=stationCloudOldSchedule.apply(this,arguments);
+ const lang=appSettings.lang,key=lang+'|'+word?.word;
+ if(grade==='again'&&stationCloudRead(STATION_CLOUD_SHARE)!=='off'&&STATION_STUDIO_RECORDINGS.items[key]&&Date.now()-(stationCloudSent.get(key)||0)>60000){
+  stationCloudSent.set(key,Date.now());
+  stationCloudRpc('report_wrong',{p_lang:lang,p_word:word.word}).catch(()=>stationCloudSent.delete(key));
+ }
+ return result;
+};
+
+/* 2. Community list and listening test on the home screen. */
+const stationHard=stationCloudNode('section');stationHard.id='stationHardWords';
+stationHard.style.cssText='margin-top:28px;padding:20px 16px;border-top:1px solid var(--border-color)';
+const stationHardStatus=stationCloudNode('p');stationHardStatus.setAttribute('role','status');
+const stationHardList=stationCloudNode('ol');stationHardList.style.cssText='margin:10px 0;padding-left:22px;line-height:2';
+const stationHardTest=stationCloudNode('div');
+const stationHardShare=stationCloudNode('label');const stationHardCheck=stationCloudNode('input');stationHardCheck.type='checkbox';
+stationHardCheck.checked=stationCloudRead(STATION_CLOUD_SHARE)!=='off';
+stationHardCheck.addEventListener('change',()=>stationCloudWrite(STATION_CLOUD_SHARE,stationHardCheck.checked?'on':'off'));
+stationHardShare.append(stationHardCheck,' Yanlış yaptığım hazır kelimeleri anonim olarak paylaş');
+let stationHardItems=[];
+const stationHardTools=stationCloudNode('div',null,'v75-utility');
+stationHardTools.append(stationCloudButton('Listeyi yenile',()=>stationHardLoad()),stationCloudButton('Dinleme testi',()=>stationHardStart()));
+stationHard.append(stationCloudNode('h3','En çok takılınan kelimeler'),stationHardStatus,stationHardList,stationHardTools,stationHardTest,stationHardShare);
+v105Home.appendChild(stationHard);
+
+async function stationHardLoad(){
+ const lang=appSettings.lang;stationHardStatus.textContent='Yükleniyor…';
+ try{
+  const rows=await stationCloudRpc('hard_words',{p_lang:lang});
+  if(lang!==appSettings.lang)return;
+  // Show only words that exist in the built-in list: arbitrary text from the server is ignored.
+  stationHardItems=rows.filter(row=>STATION_STUDIO_RECORDINGS.items[lang+'|'+row.word]).slice(0,10);
+  stationHardList.replaceChildren(...stationHardItems.map(row=>{
+   const item=stationCloudNode('li');item.setAttribute('data-i18n-skip','');
+   item.append(stationCloudNode('strong',row.word),' · '+row.learners+' kişi ',stationCloudButton('Dinle',()=>speakText(row.word)));
+   return item;
+  }));
+  stationHardStatus.textContent=stationHardItems.length?'Tüm kullanıcıların en çok zorlandığı kelimeler.':'Henüz veri yok. Çalıştıkça liste oluşacak.';
+ }catch(_){stationHardStatus.textContent='Liste şu an alınamadı. İnternet bağlantını kontrol et.';}
+}
+function stationHardStart(){
+ const queue=stationHardItems.map(row=>row.word).sort(()=>Math.random()-.5);
+ if(!queue.length){stationHardStatus.textContent='Test için önce listede kelime olmalı.';return;}
+ let index=0,score=0;
+ const next=()=>{
+  if(index>=queue.length){stationHardTest.replaceChildren(stationCloudNode('p','Test bitti: '+score+' / '+queue.length));return;}
+  const word=queue[index],form=stationCloudNode('form'),input=stationCloudNode('input'),feedback=stationCloudNode('p');
+  input.type='text';input.autocomplete='off';input.spellcheck=false;input.setAttribute('aria-label','Duyduğun kelime');input.placeholder='Duyduğun kelimeyi yaz';
+  const submit=stationCloudNode('button','Kontrol et','tool-action');submit.type='submit';
+  let answered=false;
+  form.append(stationCloudButton('Tekrar dinle',()=>speakText(word)),input,submit,feedback);
+  form.addEventListener('submit',event=>{
+   event.preventDefault();
+   if(answered){index++;next();return;}
+   answered=true;
+   const clean=text=>text.trim().toLocaleLowerCase(appSettings.lang==='DE'?'de':'en');
+   const right=clean(input.value)===clean(word);if(right)score++;
+   feedback.textContent=right?'Doğru!':'Doğrusu: '+word;submit.textContent='Sonraki';
+  });
+  stationHardTest.replaceChildren(stationCloudNode('p','Kelime '+(index+1)+' / '+queue.length),form);
+  speakText(word);
+ };
+ next();
+}
+window.addEventListener('hashchange',()=>{if(location.hash.includes('ana-sayfa'))stationHardLoad();});
+document.addEventListener('change',()=>setTimeout(()=>{if(stationHardList.dataset.lang!==appSettings.lang){stationHardList.dataset.lang=appSettings.lang;stationHardList.replaceChildren();stationHardItems=[];stationHardTest.replaceChildren();stationHardLoad();}},300));
+stationHardList.dataset.lang=appSettings.lang;
+setTimeout(stationHardLoad,800);
+
+/* 3. Cloud backup with a private code (Settings > Yedekler). */
+const stationBackupPanel=document.getElementById('dsec-backup');
+if(stationBackupPanel){
+ const card=stationCloudNode('div',null,'setting-card');card.id='stationCloudBackup';
+ const status=stationCloudNode('p');status.setAttribute('role','status');status.setAttribute('data-i18n-skip','');
+ const input=stationCloudNode('input');input.type='text';input.maxLength=24;input.placeholder='Yedek kodu';input.setAttribute('aria-label','Yedek kodu');
+ const save=stationCloudButton('Buluta yedekle',async()=>{
+  save.disabled=true;status.textContent='Yedekleniyor…';
+  try{
+   await storageManager.flush();
+   const code=await stationCloudRpc('save_backup',{p_data:{app:'DilIstasyonuPro',format:'dil-istasyonu-pro-backup',version:2,createdAt:new Date().toISOString(),storage:collectBackupStorage()}});
+   status.textContent='Yedeklendi. Kodun: '+code+' (kimseyle paylaşma)';input.value=code;
+  }catch(_){status.textContent='Yedeklenemedi. İnternet bağlantını kontrol et.';}
+  save.disabled=false;
+ });
+ const load=stationCloudButton('Koddan geri yükle',async()=>{
+  if(!input.value.trim()){status.textContent='Önce yedek kodunu yaz.';return;}
+  load.disabled=true;status.textContent='Aranıyor…';
+  try{
+   const payload=await stationCloudRpc('load_backup',{p_code:input.value});
+   if(!payload)status.textContent='Bu koda ait yedek bulunamadı.';
+   else if(!confirm('Bu cihazdaki ilerleme, yedektekiyle değiştirilecek. Devam edilsin mi?'))status.textContent='Vazgeçildi.';
+   else{const parsed=validateBackupPayload(payload);await applyBackupStorage(parsed.incoming,parsed.complete);refreshAfterBackupRestore();status.textContent='İlerleme geri yüklendi.';}
+  }catch(_){status.textContent='Geri yüklenemedi. Kodu ve bağlantını kontrol et.';}
+  load.disabled=false;
+ });
+ card.append(stationCloudNode('h3','Bulut yedeği'),stationCloudNode('p','İlerlemeni sakla veya başka bir cihaza taşı.'),save,input,load,status);
+ stationBackupPanel.prepend(card);
+}
+
+/* 4. "Sorun bildir" notes also reach the developer. */
+document.addEventListener('click',event=>{
+ const button=event.target.closest?.('[data-v75-save]'),holder=button?.closest('[data-report-mode]');
+ if(!holder)return;
+ const note=holder.querySelector('textarea').value.trim();
+ if(note.length<5)return;
+ const section=document.getElementById('view-'+holder.dataset.reportMode);
+ const title=section?.querySelector('h2,h3,.quiz-question,.paragraph-text,.reading-question')?.textContent?.trim()||'';
+ stationCloudRpc('send_report',{p_lang:appSettings.lang,p_context:(holder.dataset.reportMode+' · '+title).slice(0,400),p_note:note})
+  .then(()=>showToast('Rapor geliştiriciye gönderildi.')).catch(()=>showToast('Rapor gönderilemedi; yalnızca bu cihazda kaydedildi.'));
+},true);
+
+/* 5. Wiktionary lookup (English definitions; text only, HTML is stripped). */
+const stationDict=stationCloudNode('form');stationDict.id='stationDictionary';
+stationDict.style.cssText='padding:20px 16px;border-top:1px solid var(--border-color)';
+const stationDictInput=stationCloudNode('input');stationDictInput.type='search';stationDictInput.maxLength=60;stationDictInput.placeholder='Kelime yaz';stationDictInput.setAttribute('aria-label','Sözlükte aranacak kelime');
+const stationDictSubmit=stationCloudNode('button','Sözlükte ara','tool-action');stationDictSubmit.type='submit';
+const stationDictResult=stationCloudNode('div');stationDictResult.setAttribute('data-i18n-skip','');stationDictResult.setAttribute('aria-live','polite');
+stationDict.append(stationCloudNode('h3','Sözlük'),stationCloudNode('p','Tanımlar İngilizcedir. Kaynak: Wiktionary (CC BY-SA).'),stationDictInput,stationDictSubmit,stationDictResult);
+v105Home.appendChild(stationDict);
+stationDict.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const typed=stationDictInput.value.trim(),code=appSettings.lang==='DE'?'de':'en';
+ if(!typed)return;
+ stationDictResult.textContent='Aranıyor…';
+ try{
+  let entries=null,found=typed;
+  // Titles are case sensitive (German nouns are capitalised), so try the likely spellings.
+  for(const word of new Set([typed,typed.toLowerCase(),typed.charAt(0).toUpperCase()+typed.slice(1).toLowerCase()])){
+   const response=await fetch('https://en.wiktionary.org/api/rest_v1/page/definition/'+encodeURIComponent(word),{signal:AbortSignal.timeout(15000)});
+   if(response.status===404)continue;
+   if(!response.ok)throw new Error('dictionary');
+   entries=(await response.json())[code];found=word;
+   if(entries?.length)break;
+  }
+  if(!entries?.length){stationDictResult.textContent='Bu dilde sonuç bulunamadı.';return;}
+  const parts=[];
+  for(const entry of entries.slice(0,3)){
+   const list=stationCloudNode('ul');
+   for(const item of entry.definitions||[]){
+    const text=new DOMParser().parseFromString(String(item.definition||''),'text/html').body.textContent.trim();
+    if(text&&list.children.length<3)list.appendChild(stationCloudNode('li',text.slice(0,300)));
+   }
+   if(list.children.length)parts.push(stationCloudNode('h4',entry.partOfSpeech),list);
+  }
+  const source=stationCloudNode('a','Wiktionary sayfasını aç');source.href='https://en.wiktionary.org/wiki/'+encodeURIComponent(found);source.target='_blank';source.rel='noopener noreferrer';
+  stationDictResult.replaceChildren(stationCloudNode('strong',found),...parts,source);
+ }catch(_){stationDictResult.textContent='Sözlüğe şu an ulaşılamadı.';}
+});
 </script>
 
 </body>

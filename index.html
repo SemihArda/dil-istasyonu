@@ -2,7 +2,7 @@
 
 <html data-theme="light" lang="tr">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8"/><style id="ds-boot-css">#dsBoot{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#f7f6f3;color:#1c1c1e;font:600 1rem/1.5 system-ui,sans-serif;text-align:center;transition:opacity .25s ease}#dsBoot[data-t=dark]{background:#101114;color:#eee}#dsBoot[data-t=oled]{background:#000;color:#eee}#dsBoot.ds-out{opacity:0;pointer-events:none}#dsBoot small{display:block;font-weight:400;opacity:.7;margin-top:4px}.ds-sk{width:min(320px,80vw);display:grid;gap:10px}.ds-sk i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,#8884 25%,#8886 50%,#8884 75%);background-size:200% 100%;animation:dsSk 1.3s linear infinite}.ds-sk i:nth-child(1){height:28px;width:60%}.ds-sk i:nth-child(3){width:80%}@keyframes dsSk{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.ds-sk i{animation:none}#dsBoot{transition:none}}</style><script id="ds-boot-js">(function(){try{var t=localStorage.getItem('dil_station_theme_v1');var d=document.createElement('div');d.id='dsBoot';d.setAttribute('role','status');d.setAttribute('aria-live','polite');if(t==='dark'||t==='oled')d.setAttribute('data-t',t);d.innerHTML='<div class="ds-sk" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div>Dil İstasyonu yükleniyor<small>İlk açılışta birkaç saniye sürebilir. Sonraki açılışlar daha hızlıdır.</small></div>';document.documentElement.appendChild(d);var done=function(){if(done.x)return;done.x=1;d.classList.add('ds-out');setTimeout(function(){d.remove()},400)};window.addEventListener('load',function(){setTimeout(done,350)});setTimeout(done,25000);}catch(e){}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob: 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src 'self' data: blob: file:; font-src data:; connect-src 'self' https://tuyjwzffmntwgfyawvfh.supabase.co https://en.wiktionary.org; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"/>
 <meta name="description" content="İngilizce ve Almanca için çevrimdışı kelime, dinleme ve sınav çalışma alanı."/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -3311,7 +3311,7 @@ html[data-theme="dark"],html[data-theme="oled"] {
 </style>
 <style id="station-intro-fix">@media(max-width:760px){html body .station-page-intro{flex-direction:column!important;align-items:stretch!important;}html body .station-page-intro>div{width:100%;}}</style>
 </head>
-<body><dialog id="stationSoundFailure" aria-labelledby="stationSoundFailureTitle"><h3 id="stationSoundFailureTitle">Ses kontrolü · ana uygulama</h3><p>Bu ayrıntı, hatanın nerede oluştuğunu gösterir.</p><textarea id="stationSoundFailureText" rows="11" readonly aria-label="Hata ayrıntısı" data-i18n-skip></textarea><div><button type="button" onclick="document.getElementById('stationSoundFailureText').select()">Metni seç</button><button type="button" onclick="document.getElementById('stationSoundFailure').close()">Kapat</button></div></dialog>
+<body><dialog id="stationSoundFailure" aria-labelledby="stationSoundFailureTitle"><h3 id="stationSoundFailureTitle">Ses kontrolü · ana uygulama</h3><p>Bu ayrıntı, hatanın nerede oluştuğunu gösterir.</p><textarea id="stationSoundFailureText" rows="11" readonly aria-label="Hata ayrıntısı" data-i18n-skip></textarea><div><button type="button" onclick="document.getElementById('stationSoundFailureText').select()">Metni seç</button><button type="button" onclick="(async()=>{try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k);}catch(e){}location.reload();})()">Önbelleği temizle ve yenile</button><button type="button" onclick="document.getElementById('stationSoundFailure').close()">Kapat</button></div></dialog>
 <style>#stationSoundFailure{max-width:680px;width:calc(100% - 48px);max-height:80vh;overflow:auto;padding:22px;border:1px solid var(--border-color,#48516c);border-radius:12px;background:var(--bg-box,#151e32);color:var(--text-main,#eee);font:var(--type-16)/1.6 system-ui,sans-serif}#stationSoundFailure::backdrop{background:#0009}#stationSoundFailure textarea{box-sizing:border-box;width:100%;padding:12px;resize:vertical;font:var(--type-12)/1.6 monospace;background:var(--bg-body,#101629);color:var(--text-main,#eee);border:1px solid var(--border-color,#48516c);border-radius:8px}#stationSoundFailure button{padding:9px 14px;margin:10px 8px 0 0;border-radius:8px;border:1px solid var(--border-color,#48516c);background:var(--bg-subbox,#26304a);color:var(--text-main,#eee);cursor:pointer}</style>
 <script>
 (function(){
@@ -14700,21 +14700,19 @@ v23ScheduleWord=function(word,grade,source){
 
 /* 2. Community list and listening test on the home screen. */
 const stationHard=stationCloudNode('section');stationHard.id='stationHardWords';
-stationHard.style.cssText='margin-top:28px;padding:20px 16px;border-top:1px solid var(--border-color)';
-const stationHardStatus=stationCloudNode('p');stationHardStatus.setAttribute('role','status');
-const stationHardList=stationCloudNode('ol');stationHardList.style.cssText='margin:10px 0;padding-left:22px;line-height:2';
-const stationHardTest=stationCloudNode('div');
-const stationHardShare=stationCloudNode('label');const stationHardCheck=stationCloudNode('input');stationHardCheck.type='checkbox';
+const stationHardStatus=stationCloudNode('p',null,'station-community-note');stationHardStatus.setAttribute('role','status');
+const stationHardList=stationCloudNode('ol',null,'station-community-list');const stationHardTest=stationCloudNode('div');
+const stationHardShare=stationCloudNode('label',null,'station-community-check');const stationHardCheck=stationCloudNode('input');stationHardCheck.type='checkbox';
 stationHardCheck.checked=stationCloudRead(STATION_CLOUD_SHARE)!=='off';
 stationHardCheck.addEventListener('change',()=>stationCloudWrite(STATION_CLOUD_SHARE,stationHardCheck.checked?'on':'off'));
 stationHardShare.append(stationHardCheck,' Yanlış yaptığım hazır kelimeleri anonim olarak paylaş');
 let stationHardItems=[];
-const stationHardTools=stationCloudNode('div',null,'v75-utility');
+const stationHardTools=stationCloudNode('div',null,'station-community-actions');
 stationHardTools.append(stationCloudButton('Listeyi yenile',()=>stationHardLoad()),stationCloudButton('Dinleme testi',()=>stationHardStart()));
-stationHard.append(stationCloudNode('h3','En çok takılınan kelimeler'),stationHardStatus,stationHardList,stationHardTools,stationHardTest,stationHardShare);
-v105Home.appendChild(stationHard);
+stationHard.append(stationCloudNode('h3','En çok takılınan kelimeler',''),stationHardStatus,stationHardList,stationHardTools,stationHardTest,stationHardShare);
 
 async function stationHardLoad(){
+ if(!stationCommunity.open)return;
  const lang=appSettings.lang;stationHardStatus.textContent='Yükleniyor…';
  try{
   const rows=await stationCloudRpc('hard_words',{p_lang:lang});
@@ -14756,7 +14754,6 @@ function stationHardStart(){
 window.addEventListener('hashchange',()=>{if(location.hash.includes('ana-sayfa'))stationHardLoad();});
 document.addEventListener('change',()=>setTimeout(()=>{if(stationHardList.dataset.lang!==appSettings.lang){stationHardList.dataset.lang=appSettings.lang;stationHardList.replaceChildren();stationHardItems=[];stationHardTest.replaceChildren();stationHardLoad();}},300));
 stationHardList.dataset.lang=appSettings.lang;
-setTimeout(stationHardLoad,800);
 
 /* 3. Cloud backup with a private code (Settings > Yedekler). */
 const stationBackupPanel=document.getElementById('dsec-backup');
@@ -14788,26 +14785,34 @@ if(stationBackupPanel){
  stationBackupPanel.prepend(card);
 }
 
-/* 4. "Sorun bildir" notes also reach the developer. */
-document.addEventListener('click',event=>{
- const button=event.target.closest?.('[data-v75-save]'),holder=button?.closest('[data-report-mode]');
- if(!holder)return;
- const note=holder.querySelector('textarea').value.trim();
- if(note.length<5)return;
- const section=document.getElementById('view-'+holder.dataset.reportMode);
- const title=section?.querySelector('h2,h3,.quiz-question,.paragraph-text,.reading-question')?.textContent?.trim()||'';
- stationCloudRpc('send_report',{p_lang:appSettings.lang,p_context:(holder.dataset.reportMode+' · '+title).slice(0,400),p_note:note})
-  .then(()=>showToast('Rapor geliştiriciye gönderildi.')).catch(()=>showToast('Rapor gönderilemedi; yalnızca bu cihazda kaydedildi.'));
-},true);
+/* 4. Problem report form (Settings > Hakkında). */
+const stationAboutPanel=document.getElementById('dsec-about');
+if(stationAboutPanel){
+ const form=stationCloudNode('form',null,'setting-card');form.id='stationReport';
+ const note=stationCloudNode('textarea');note.maxLength=500;note.rows=4;note.style.cssText='display:block;width:100%;box-sizing:border-box;margin-bottom:8px';
+ note.placeholder='Yanlış anlam, çalışmayan ses vb.';note.setAttribute('aria-label','Sorun açıklaması');
+ const send=stationCloudNode('button','Gönder','tool-action');send.type='submit';
+ const status=stationCloudNode('p');status.setAttribute('role','status');
+ form.append(stationCloudNode('h3','Sorun bildir'),stationCloudNode('p','Mesajın anonim olarak geliştiriciye gider. Kişisel bilgi yazma.'),note,send,status);
+ stationAboutPanel.appendChild(form);
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const text=note.value.trim();
+  if(text.length<5){status.textContent='En az 5 karakter yaz.';return;}
+  send.disabled=true;status.textContent='Gönderiliyor…';
+  try{await stationCloudRpc('send_report',{p_lang:appSettings.lang,p_context:'Ayarlar formu',p_note:text});note.value='';status.textContent='Gönderildi, teşekkürler.';}
+  catch(_){status.textContent='Gönderilemedi. İnternet bağlantını kontrol et.';}
+  send.disabled=false;
+ });
+}
 
 /* 5. Wiktionary lookup (English definitions; text only, HTML is stripped). */
 const stationDict=stationCloudNode('form');stationDict.id='stationDictionary';
-stationDict.style.cssText='padding:20px 16px;border-top:1px solid var(--border-color)';
 const stationDictInput=stationCloudNode('input');stationDictInput.type='search';stationDictInput.maxLength=60;stationDictInput.placeholder='Kelime yaz';stationDictInput.setAttribute('aria-label','Sözlükte aranacak kelime');
 const stationDictSubmit=stationCloudNode('button','Sözlükte ara','tool-action');stationDictSubmit.type='submit';
-const stationDictResult=stationCloudNode('div');stationDictResult.setAttribute('data-i18n-skip','');stationDictResult.setAttribute('aria-live','polite');
-stationDict.append(stationCloudNode('h3','Sözlük'),stationCloudNode('p','Tanımlar İngilizcedir. Kaynak: Wiktionary (CC BY-SA).'),stationDictInput,stationDictSubmit,stationDictResult);
-v105Home.appendChild(stationDict);
+const stationDictResult=stationCloudNode('div',null,'station-dict-result');stationDictResult.setAttribute('data-i18n-skip','');stationDictResult.setAttribute('aria-live','polite');
+stationDict.className='station-community-block';stationHard.className='station-community-block';
+stationDict.append(stationCloudNode('h3','Sözlük'),stationCloudNode('p','Tanımlar İngilizcedir. Kaynak: Wiktionary (CC BY-SA).','station-community-note'),stationDictInput,stationDictSubmit,stationDictResult);
 stationDict.addEventListener('submit',async event=>{
  event.preventDefault();
  const typed=stationDictInput.value.trim(),code=appSettings.lang==='DE'?'de':'en';
@@ -14837,6 +14842,52 @@ stationDict.addEventListener('submit',async event=>{
   stationDictResult.replaceChildren(stationCloudNode('strong',found),...parts,source);
  }catch(_){stationDictResult.textContent='Sözlüğe şu an ulaşılamadı.';}
 });
+
+/* Single collapsed card on the home screen, styled like the library panels. */
+const stationCommunityStyle=document.createElement('style');
+stationCommunityStyle.textContent=`
+#stationCommunity{margin:24px 0;background:var(--v107-paper,var(--bg-panel));border:1px solid var(--border-color);border-radius:12px;}
+#stationCommunity>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 20px;cursor:pointer;font-weight:700;list-style:none;}
+#stationCommunity>summary::-webkit-details-marker{display:none;}
+#stationCommunity>summary::after{content:'+';font-size:1.4rem;line-height:1;color:var(--text-muted);}
+#stationCommunity[open]>summary::after{content:'–';}
+#stationCommunity>summary small{display:block;font-weight:400;color:var(--text-muted);font-size:var(--type-12,.8rem);}
+#stationCommunity .station-community-block{padding:4px 20px 20px;border-top:1px solid var(--border-color);}
+#stationCommunity h3{margin:16px 0 4px;font-size:var(--type-16,1rem);}
+#stationCommunity .station-community-note{color:var(--text-muted);font-size:var(--type-14,.9rem);line-height:1.6;margin:4px 0 10px;}
+#stationCommunity .station-community-list{margin:8px 0 12px;padding-left:22px;line-height:2.1;}
+#stationCommunity .station-community-actions{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px;}
+#stationCommunity .station-community-actions button,#stationCommunity form>button,#stationCommunity .station-dict-result button{min-height:44px;padding:10px 14px;}
+#stationCommunity .station-community-check{display:flex;gap:10px;align-items:flex-start;color:var(--text-muted);font-size:var(--type-14,.9rem);line-height:1.5;margin-top:6px;}
+#stationCommunity input[type=checkbox]{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--accent);}
+#stationCommunity input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;min-height:44px;margin:8px 0 10px;padding:10px 12px;background:var(--bg-subbox);color:var(--text-main);border:1px solid var(--border-color);border-radius:8px;font:inherit;}
+#stationCommunity .station-dict-result{margin-top:12px;line-height:1.7;overflow-wrap:anywhere;}
+#stationCommunity .station-dict-result h4{margin:12px 0 2px;color:var(--text-muted);font-weight:600;}
+#stationCommunity .station-dict-result ul{margin:4px 0 8px;padding-left:20px;}
+#stationCommunity a{color:var(--accent);}
+`;
+document.head.appendChild(stationCommunityStyle);
+const stationCommunity=stationCloudNode('details');stationCommunity.id='stationCommunity';
+const stationCommunitySummary=stationCloudNode('summary');
+stationCommunitySummary.append(stationCloudNode('span','Topluluk ve sözlük'),stationCloudNode('small','En çok takılınan kelimeler, dinleme testi, sözlük'));
+stationCommunitySummary.firstChild.append(stationCommunitySummary.lastChild);
+stationCommunity.append(stationCommunitySummary,stationHard,stationDict);
+stationCommunity.addEventListener('toggle',()=>{if(stationCommunity.open)stationHardLoad();});
+v105Home.appendChild(stationCommunity);
+(function(){const s=document.createElement('style');s.textContent=`
+html body :is(button,a,select,summary,[role="tab"]):focus-visible{outline:2px solid var(--accent,#2f6f5e)!important;outline-offset:2px!important;border-radius:.5rem;}
+@media(pointer:coarse){html body :is(button,select,summary){min-height:2.75rem;}}
+html body button,html body select,html body summary,html body a{transition:background-color .15s ease,border-color .15s ease,transform .1s ease;}
+@layer station-hardware{html[data-theme] body #stationPageTitle,html[data-theme] body #stationPageTitle:focus,html[data-theme] body #stationPageTitle:focus-visible,html[data-theme] body :is(h1,h2,h3,main,section)[tabindex="-1"]:focus,html[data-theme] body :is(h1,h2,h3,main,section)[tabindex="-1"]:focus-visible{outline:none!important;}}
+html body :is(.close-drawer-btn,.tool-modal-close){min-width:2.75rem;min-height:2.75rem;}
+html body #stationBrand{display:inline-flex;align-items:center;min-height:2.75rem;}
+html body #stationCommunity{border-left:4px solid var(--accent,#2f6f5e);}
+html body #stationCommunity>summary{font-size:var(--type-16,1rem);}
+html body #stationSoundFailure{background:var(--bg-panel,#fff);color:var(--text-main,#1c1c1e);}
+html body #stationSoundFailure h3,html body #stationSoundFailure p{color:var(--text-main,#1c1c1e);}
+html body button:active:not(:disabled){transform:scale(.985);}
+@media(prefers-reduced-motion:reduce){html body *{transition:none!important;}}
+`;document.head.appendChild(s);})();
 </script>
 
 </body>

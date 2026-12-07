@@ -15430,6 +15430,81 @@ addEventListener('resize',()=>Object.keys(MENU).forEach(id=>{const d=document.ge
 const lb=document.getElementById('v93LookupBody');
 if(lb)new MutationObserver(()=>{if(!lb.hidden){lb.classList.remove('st-dd-in');void lb.offsetWidth;lb.classList.add('st-dd-in');}}).observe(lb,{attributes:true,attributeFilter:['hidden']});
 })();
+
+/* ---- Masaüstü sayfa genişliği standardı: tek kartlı sayfalar 760 px, çok sütunlu sayfalar 1040 px ---- */
+(()=>{
+const WIDE=/^#\/(ana-sayfa|okuma\/(paragraf|atolye|senaryolar)|sinavlar\/deneme|kutuphanem\/(karistirdiklarin|ilerleme))\b/;
+const css=`@layer station-hardware{
+@media (min-width:1024px){
+html[data-st-width] body{--st-col:760px;}
+html[data-st-width="wide"] body{--st-col:1040px;}
+/* Kap: içerik ne olursa olsun aynı genişlik (56 px iç boşluk iki yanda) */
+html[data-st-width] body .app-container:is(#st-w,*){width:calc(var(--st-col) + 112px)!important;max-width:calc(100vw - 248px - 32px)!important;}
+/* Başlık, görünüm, ayarlar ve alt bilgi sütunu doldurur */
+html[data-st-width] body .app-container>:is(#stationPageHeader,.view-section.active,#stationSettingsPage,.footer-bar,#v105Home):is(#st-w,*){width:100%!important;max-width:100%!important;align-self:stretch!important;box-sizing:border-box!important;}
+/* Kartlar sütunu doldurur (düğmeler kendi boyunda kalır) */
+html[data-st-width] body .view-section.active>:is(.quiz-card,.feature-pane,#tactileCard,.card-container,.v23-stat-panel,section,details):is(#st-w,*){width:100%!important;max-width:100%!important;box-sizing:border-box!important;}
+}}`;
+const st=document.createElement('style');st.id='stationLayoutWidth';st.textContent=css;document.head.appendChild(st);
+const apply=()=>{document.documentElement.dataset.stWidth=WIDE.test(location.hash||'#/ana-sayfa')?'wide':'narrow';};
+apply();addEventListener('hashchange',apply);
+})();
+
+/* ---- Klavye kısayolları yalnızca işe yaradığı yerde görünür ---- */
+(()=>{
+const GRID={QUIZ:'#quizOptionsGrid',PARA:'#paraOptionsGrid',SYN:'#synOptionsGrid',IMAGE:'#visualOptionsGrid',RUSH:'#rushOptionsGrid',YDS:'#ydsExamOptions'};
+const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const answerable=mode=>{const g=GRID[mode]&&document.querySelector(GRID[mode]);if(!g||!visible(g))return false;return [...g.querySelectorAll('.option-btn:not(:disabled)')].some(b=>!b.hidden&&visible(b));};
+const original=v54UpdateShortcutHints;
+v54UpdateShortcutHints=function(...args){
+ const r=original.apply(this,args);
+ try{const hints=document.getElementById('v54ShortcutHints');if(!hints)return r;
+  const mode=appSettings.studyMode||'CARD';let n=0;
+  hints.querySelectorAll('[data-modes]').forEach(item=>{
+   /* Cevap seçme kısayolu: yalnızca seçilebilir şık ekrandayken (deneme/60 sn başlamadan gösterme) */
+   if(!item.hidden&&/Cevap seç|Choose answer|Antwort/i.test(item.textContent)&&!answerable(mode))item.hidden=true;
+   if(!item.hidden)n++;});
+  hints.hidden=n===0;
+  const box=document.getElementById('stationKeyboardHelp');
+  if(box){box.hidden=n===0;if(n===0&&box.open)box.open=false;}
+ }catch(e){console.warn('kbd-hints',e);}
+ return r;};
+let q=0;const later=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;v54UpdateShortcutHints();});};
+addEventListener('hashchange',()=>setTimeout(later,60));
+document.addEventListener('click',()=>setTimeout(later,60),true);
+document.addEventListener('keyup',()=>setTimeout(later,60),true);
+for(const sel of Object.values(GRID)){const g=document.querySelector(sel);if(g)new MutationObserver(later).observe(g,{childList:true,attributes:true,attributeFilter:['disabled','hidden']});}
+later();
+})();
+
+/* ---- Kelime penceresi: sayfa, kart veya görünüm değişince ya da kelime ekrandan çıkınca kapanır ---- */
+(()=>{
+const pop=document.getElementById('floatingWordPopup');if(!pop)return;
+const shown=()=>pop.classList.contains('show');
+let ctx=null;
+const openOriginal=v32OpenPopup;
+v32OpenPopup=function(anchor,word,lang){const r=openOriginal.call(this,anchor,word,lang);
+ ctx={anchor:anchor||null,card:(typeof currentCardWord!=='undefined'&&currentCardWord)?currentCardWord.id:null,view:document.querySelector('.view-section.active'),hash:location.hash};return r;};
+const close=()=>{if(shown())hideWordPopup();ctx=null;};
+const stale=()=>{if(!shown()||!ctx)return false;
+ if(location.hash!==ctx.hash)return true;
+ if(document.querySelector('.view-section.active')!==ctx.view)return true;
+ const a=ctx.anchor;if(a){if(!a.isConnected||!a.getClientRects().length)return true;
+  const r=a.getBoundingClientRect();if(r.top<0||r.top>innerHeight-24)return true;}
+ const card=(typeof currentCardWord!=='undefined'&&currentCardWord)?currentCardWord.id:null;
+ if(ctx.card!==null&&card!==ctx.card)return true;
+ return false;};
+let f=0;const check=()=>{if(f)return;f=requestAnimationFrame(()=>{f=0;if(stale())close();});};
+addEventListener('hashchange',close);
+addEventListener('scroll',check,{passive:true,capture:true});
+addEventListener('resize',check);
+new MutationObserver(()=>{if(shown())check();}).observe(document.body,{childList:true,subtree:true});
+/* Pencere açıkken bir kısayol tuşuna basılırsa önce pencere kapanır, kısayol da çalışır */
+addEventListener('keydown',e=>{if(!shown()||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+ const t=e.target;if(t&&t.closest?.('input,textarea,select,[contenteditable="true"]'))return;
+ if(pop.contains(t))return;
+ if(/^(arrowleft|arrowright|arrowup|arrowdown| |[1-5]|[a-e]|z|s)$/i.test(e.key))close();},true);
+})();
 </script>
 
 </body>
